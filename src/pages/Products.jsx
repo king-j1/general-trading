@@ -59,13 +59,13 @@ function Products() {
       <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:px-8">
 
-          <div className="overflow-hidden rounded-3xl">
-            <img
-              src="https://images.unsplash.com/photo-1598515213692-5f252f75d3c4?auto=format&fit=crop&w=1400&q=85"
-              alt="Sugar commodity supply"
-              className="h-full min-h-[420px] w-full object-cover"
-            />
-          </div>
+         <div className="overflow-hidden rounded-3xl">
+  <img
+    src="https://image.lecourrier.vn/MediaUpload/Org/2023/05/17/164001-1_2.jpg"
+    alt="Sugar commodity supply"
+    className="h-[420px] w-full object-cover"
+  />
+</div>
 
           <div className="flex flex-col justify-center">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-600">
