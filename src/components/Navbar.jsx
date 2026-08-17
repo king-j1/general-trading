@@ -5,11 +5,13 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
 
- 
-
   const textColor = "text-white";
-
   const mobileBg = "bg-slate-950/95";
+
+  const closeMobileMenu = () => {
+    setIsOpen(false);
+    setProductsOpen(false);
+  };
 
   return (
     <nav className="fixed left-0 right-0 top-0 z-[9999] bg-slate-950/20 backdrop-blur-md">
@@ -18,33 +20,30 @@ function Navbar() {
         {/* Logo */}
         <Link
           to="/"
-          className={`text-2xl font-bold tracking-tight ${textColor}`}
-          onClick={() => {
-            setIsOpen(false);
-            setProductsOpen(false);
-          }}
+          className="text-2xl font-bold tracking-tight text-white"
+          onClick={closeMobileMenu}
         >
           GENERAL<span className="text-emerald-500">.</span>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* ================= DESKTOP NAVIGATION ================= */}
         <div className="hidden items-center gap-8 md:flex">
 
           <Link
             to="/"
-            className={`text-sm font-medium transition hover:text-emerald-500 ${textColor}`}
+            className="text-sm font-medium text-white transition hover:text-emerald-400"
           >
             Home
           </Link>
 
           <Link
             to="/about"
-            className={`text-sm font-medium transition hover:text-emerald-500 ${textColor}`}
+            className="text-sm font-medium text-white transition hover:text-emerald-400"
           >
             About
           </Link>
 
-          {/* Products Dropdown */}
+          {/* Desktop Products Dropdown */}
           <div
             className="relative"
             onMouseEnter={() => setProductsOpen(true)}
@@ -53,17 +52,17 @@ function Navbar() {
             <button
               type="button"
               onClick={() => setProductsOpen(!productsOpen)}
-              className={`flex items-center gap-1 text-sm font-medium transition hover:text-emerald-500 ${textColor}`}
+              className="flex items-center gap-1 text-sm font-medium text-white transition hover:text-emerald-400"
             >
               Products
-              <span className="text-xs">⌄</span>
+              <span className="text-xs">
+                {productsOpen ? "⌃" : "⌄"}
+              </span>
             </button>
 
             {productsOpen && (
               <div className="absolute left-1/2 top-full z-[9999] w-72 -translate-x-1/2 pt-4">
-
-                {/* Glass Dropdown */}
-                <div className="overflow-hidden rounded-2xl border border-white/20 bg-slate-950/80 p-2 shadow-2xl backdrop-blur-xl">
+                <div className="overflow-hidden rounded-2xl border border-white/20 bg-slate-950/90 p-2 shadow-2xl backdrop-blur-xl">
 
                   <Link
                     to="/products"
@@ -72,7 +71,6 @@ function Navbar() {
                     <span className="block text-sm font-semibold text-white">
                       All Products
                     </span>
-
                     <span className="text-xs text-white/60">
                       View our trading portfolio
                     </span>
@@ -85,7 +83,6 @@ function Navbar() {
                     <span className="block text-sm font-semibold text-white">
                       Sugar Trading
                     </span>
-
                     <span className="text-xs text-white/60">
                       Bulk sugar supply
                     </span>
@@ -98,7 +95,6 @@ function Navbar() {
                     <span className="block text-sm font-semibold text-white">
                       Agriculture
                     </span>
-
                     <span className="text-xs text-white/60">
                       Grains and agricultural inputs
                     </span>
@@ -111,7 +107,6 @@ function Navbar() {
                     <span className="block text-sm font-semibold text-white">
                       Food & Consumer
                     </span>
-
                     <span className="text-xs text-white/60">
                       Essential food commodities
                     </span>
@@ -124,7 +119,6 @@ function Navbar() {
                     <span className="block text-sm font-semibold text-white">
                       Healthcare
                     </span>
-
                     <span className="text-xs text-white/60">
                       Medical supplies
                     </span>
@@ -137,7 +131,7 @@ function Navbar() {
 
           <Link
             to="/contact"
-            className={`text-sm font-medium transition hover:text-emerald-500 ${textColor}`}
+            className="text-sm font-medium text-white transition hover:text-emerald-400"
           >
             Contact
           </Link>
@@ -151,59 +145,123 @@ function Navbar() {
 
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* ================= MOBILE BUTTON ================= */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className={`md:hidden ${textColor}`}
+          onClick={() => {
+            setIsOpen(!isOpen);
+            if (isOpen) {
+              setProductsOpen(false);
+            }
+          }}
+          className="text-2xl text-white md:hidden"
           aria-label="Toggle menu"
         >
           {isOpen ? "✕" : "☰"}
         </button>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* ================= MOBILE NAVIGATION ================= */}
       {isOpen && (
         <div
-          className={`relative z-[9999] mx-4 rounded-2xl p-6 shadow-2xl backdrop-blur-xl ${mobileBg}`}
+          className={`relative z-[9999] mx-4 mb-4 rounded-2xl p-6 shadow-2xl backdrop-blur-xl ${mobileBg}`}
         >
           <div className="flex flex-col gap-5">
 
+            {/* Home */}
             <Link
               to="/"
-              className={textColor}
-              onClick={() => setIsOpen(false)}
+              className="text-white transition hover:text-emerald-400"
+              onClick={closeMobileMenu}
             >
               Home
             </Link>
 
+            {/* About */}
             <Link
               to="/about"
-              className={textColor}
-              onClick={() => setIsOpen(false)}
+              className="text-white transition hover:text-emerald-400"
+              onClick={closeMobileMenu}
             >
               About
             </Link>
 
-            <Link
-              to="/products"
-              className={textColor}
-              onClick={() => setIsOpen(false)}
-            >
-              Products
-            </Link>
+            {/* MOBILE PRODUCTS DROPDOWN */}
+            <div>
 
+              <button
+                type="button"
+                onClick={() => setProductsOpen(!productsOpen)}
+                className="flex w-full items-center justify-between text-left text-white transition hover:text-emerald-400"
+              >
+                <span>Products</span>
+
+                <span className="text-sm">
+                  {productsOpen ? "⌃" : "⌄"}
+                </span>
+              </button>
+
+              {productsOpen && (
+                <div className="mt-3 ml-3 flex flex-col gap-3 border-l border-white/20 pl-4">
+
+                  <Link
+                    to="/products"
+                    className="text-sm text-white/80 transition hover:text-emerald-400"
+                    onClick={closeMobileMenu}
+                  >
+                    All Products
+                  </Link>
+
+                  <Link
+                    to="/products/sugar"
+                    className="text-sm text-white/80 transition hover:text-emerald-400"
+                    onClick={closeMobileMenu}
+                  >
+                    Sugar Trading
+                  </Link>
+
+                  <Link
+                    to="/products/agriculture"
+                    className="text-sm text-white/80 transition hover:text-emerald-400"
+                    onClick={closeMobileMenu}
+                  >
+                    Agriculture
+                  </Link>
+
+                  <Link
+                    to="/products/food-consumer"
+                    className="text-sm text-white/80 transition hover:text-emerald-400"
+                    onClick={closeMobileMenu}
+                  >
+                    Food & Consumer
+                  </Link>
+
+                  <Link
+                    to="/products/healthcare"
+                    className="text-sm text-white/80 transition hover:text-emerald-400"
+                    onClick={closeMobileMenu}
+                  >
+                    Healthcare
+                  </Link>
+
+                </div>
+              )}
+
+            </div>
+
+            {/* Contact */}
             <Link
               to="/contact"
-              className={textColor}
-              onClick={() => setIsOpen(false)}
+              className="text-white transition hover:text-emerald-400"
+              onClick={closeMobileMenu}
             >
               Contact
             </Link>
 
+            {/* Quote */}
             <Link
               to="/contact"
-              onClick={() => setIsOpen(false)}
-              className="rounded-full bg-emerald-500 px-5 py-3 text-center font-semibold text-white"
+              className="rounded-full bg-emerald-500 px-5 py-3 text-center font-semibold text-white transition hover:bg-emerald-400"
+              onClick={closeMobileMenu}
             >
               Request a Quote
             </Link>

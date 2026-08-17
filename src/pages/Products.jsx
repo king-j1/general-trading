@@ -11,7 +11,7 @@ function Products() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=2000&q=85')",
+              "url('https://www.credlix.com/_next/image?url=https%3A%2F%2Fblog.credlix.com%2Fwp-content%2Fuploads%2F2025%2F06%2Ftop-10-agricultural-products-exported-from-india.jpg&w=3840&q=75')",
           }}
         />
 
