@@ -105,7 +105,7 @@ function Footer() {
 
             <p>
               © {new Date().getFullYear()} General Trading. All rights
-              reserved.
+              reserved.Design by Vasco
             </p>
 
             <p>
