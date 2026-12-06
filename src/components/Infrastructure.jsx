@@ -1,3 +1,6 @@
+import sugarLoading  from "../assets/images/sugar loading .png";
+
+
 function Infrastructure() {
   return (
     <section className="bg-slate-950 py-24 sm:py-32">
@@ -89,7 +92,7 @@ function Infrastructure() {
               className="aspect-[4/5] overflow-hidden rounded-3xl bg-cover bg-center"
               style={{
 
-                  backgroundImage: "url('/src/assets/images/sugar loading .png')"
+                  backgroundImage: `url(${sugarLoading})`
               }}
             />
 

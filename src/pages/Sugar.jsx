@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-
+import warehouseImage from "../assets/images/Warehouse .png";
 function Sugar() {
   return (
     <div className="bg-white">
@@ -8,7 +8,7 @@ function Sugar() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/src/assets/images/Warehouse .png')",
+            backgroundImage: `url(${warehouseImage})`,
           }}
         />
 

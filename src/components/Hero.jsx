@@ -1,3 +1,5 @@
+import warehouseImage from "../assets/images/Warehouse .png";
+
 function Hero() {
   return (
     <section className="relative min-h-screen overflow-hidden">
@@ -7,7 +9,7 @@ function Hero() {
   className="absolute inset-0 bg-cover bg-center"
   style={{
     backgroundImage:
-      "url('/src/assets/images/Warehouse .png')"
+      `url(${warehouseImage})`
   }}
 />
 
