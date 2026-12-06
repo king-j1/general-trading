@@ -44,7 +44,7 @@ function Contact() {
                 </p>
 
                 <p className="mt-1 text-lg font-semibold text-slate-900">
-                  +233 XX XXX XXXX
+                  +233 50 446 4653
                 </p>
               </div>
 

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import logo from "../assets/images/GHASU.jpeg";
+
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,19 +18,23 @@ function Navbar() {
   return (
     <nav className="fixed left-0 right-0 top-0 z-[9999] bg-slate-950/20 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
-
-        {/* Logo */}
         <Link
           to="/"
-          className="text-2xl font-bold tracking-tight text-white"
+          className="flex items-center gap-3"
           onClick={closeMobileMenu}
         >
-          GENERAL<span className="text-emerald-500">.</span>
-        </Link>
+          <img
+            src={logo}
+            alt="GHASU GHANA LIMITED"
+            className="h-12 w-12 rounded-full object-contain bg-white"
+          />
 
+          <span className="text-lg font-bold tracking-wide text-white sm:text-xl">
+            GHASU GHANA LIMITED
+          </span>
+        </Link>
         {/* ================= DESKTOP NAVIGATION ================= */}
         <div className="hidden items-center gap-8 md:flex">
-
           <Link
             to="/"
             className="text-sm font-medium text-white transition hover:text-emerald-400"
@@ -55,15 +61,12 @@ function Navbar() {
               className="flex items-center gap-1 text-sm font-medium text-white transition hover:text-emerald-400"
             >
               Products
-              <span className="text-xs">
-                {productsOpen ? "⌃" : "⌄"}
-              </span>
+              <span className="text-xs">{productsOpen ? "⌃" : "⌄"}</span>
             </button>
 
             {productsOpen && (
               <div className="absolute left-1/2 top-full z-[9999] w-72 -translate-x-1/2 pt-4">
                 <div className="overflow-hidden rounded-2xl border border-white/20 bg-slate-950/90 p-2 shadow-2xl backdrop-blur-xl">
-
                   <Link
                     to="/products"
                     className="block rounded-xl px-4 py-3 transition hover:bg-white/10"
@@ -123,7 +126,6 @@ function Navbar() {
                       Medical supplies
                     </span>
                   </Link>
-
                 </div>
               </div>
             )}
@@ -142,7 +144,6 @@ function Navbar() {
           >
             Request a Quote
           </Link>
-
         </div>
 
         {/* ================= MOBILE BUTTON ================= */}
@@ -166,7 +167,6 @@ function Navbar() {
           className={`relative z-[9999] mx-4 mb-4 rounded-2xl p-6 shadow-2xl backdrop-blur-xl ${mobileBg}`}
         >
           <div className="flex flex-col gap-5">
-
             {/* Home */}
             <Link
               to="/"
@@ -187,7 +187,6 @@ function Navbar() {
 
             {/* MOBILE PRODUCTS DROPDOWN */}
             <div>
-
               <button
                 type="button"
                 onClick={() => setProductsOpen(!productsOpen)}
@@ -195,14 +194,11 @@ function Navbar() {
               >
                 <span>Products</span>
 
-                <span className="text-sm">
-                  {productsOpen ? "⌃" : "⌄"}
-                </span>
+                <span className="text-sm">{productsOpen ? "⌃" : "⌄"}</span>
               </button>
 
               {productsOpen && (
                 <div className="mt-3 ml-3 flex flex-col gap-3 border-l border-white/20 pl-4">
-
                   <Link
                     to="/products"
                     className="text-sm text-white/80 transition hover:text-emerald-400"
@@ -242,10 +238,8 @@ function Navbar() {
                   >
                     Healthcare
                   </Link>
-
                 </div>
               )}
-
             </div>
 
             {/* Contact */}
@@ -265,7 +259,6 @@ function Navbar() {
             >
               Request a Quote
             </Link>
-
           </div>
         </div>
       )}

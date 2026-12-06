@@ -7,7 +7,7 @@ function Hero() {
   className="absolute inset-0 bg-cover bg-center"
   style={{
     backgroundImage:
-      "url('https://media.istockphoto.com/id/120923537/photo/modern-warehouse-with-shelves-full-of-stacked-goods.jpg?s=2048x2048&w=is&k=20&c=ORCi9PVHG_fEXJOulFLivEuOAS4YCq5OGU34ZurdyMI=')",
+      "url('/src/assets/images/Warehouse .png')"
   }}
 />
 

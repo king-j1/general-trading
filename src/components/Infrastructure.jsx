@@ -88,8 +88,8 @@ function Infrastructure() {
             <div
               className="aspect-[4/5] overflow-hidden rounded-3xl bg-cover bg-center"
               style={{
-                backgroundImage:
-                  "url('https://media.istockphoto.com/id/990083620/photo/forklift-handling-sugar-bags-for-stuffing-into-container-for-export.jpg?s=2048x2048&w=is&k=20&c=tpiL0cakmMccRdg-p2W8VEyJMzn3L5PvIzp9rRwulM0=')",
+
+                  backgroundImage: "url('/src/assets/images/sugar loading .png')"
               }}
             />
 
